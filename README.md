@@ -12,19 +12,9 @@ The CLI automatically loads environment variables from `.env` in the project roo
 
 ## Model Setup
 
-You need access to RMBG-2.0 in one of these ways.
+You need the RMBG-2.0 model repo available locally.
 
-Use a local model checkout:
-
-```bash
-RMBG2_MODEL_PATH=/absolute/path/to/RMBG-2.0
-```
-
-Or use Hugging Face access:
-
-```bash
-export HF_TOKEN=your_huggingface_token
-```
+Start from [`.env.example`](/Users/taimoor/Coding/blurbg/.env.example) and create `.env` with your local model path.
 
 Example `.env`:
 
@@ -41,7 +31,10 @@ uv run --cache-dir .uv-cache blurbg input.jpg output.jpg
 Optional tuning:
 
 ```bash
-uv run --cache-dir .uv-cache blurbg input.jpg output.jpg --blur-radius 3 --threshold 0.55 --edge-softness 3
+uv run --cache-dir .uv-cache blurbg input.jpg output.jpg \
+    --blur-radius 3 \
+    --threshold 0.55 \
+    --edge-softness 3
 ```
 
 ## Parameters
@@ -58,3 +51,4 @@ uv run --cache-dir .uv-cache blurbg input.jpg output.jpg --blur-radius 3 --thres
 - The tool always uses BRIA RMBG-2.0 for subject selection.
 - If `RMBG2_MODEL_PATH` is set, the CLI loads the local model code and weights directly from that directory.
 - If `RMBG2_MODEL_PATH` is not set, the CLI falls back to `briaai/RMBG-2.0`, which requires Hugging Face access.
+- Generated test outputs can be written into [`outputs/`](/Users/taimoor/Coding/blurbg/outputs), which is kept in the repo with [`.keep`](/Users/taimoor/Coding/blurbg/outputs/.keep).
