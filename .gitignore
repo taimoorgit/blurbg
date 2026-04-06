@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.venv/
+.uv-cache/
+.cache/
+models/
+outputs/*
+!outputs/.keep
+__pycache__/
+**taimoor**
